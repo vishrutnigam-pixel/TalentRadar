@@ -18,40 +18,28 @@ import {
   IconPlus,
   IconMapPin,
   IconCheckBadge,
-  IconCalendar,
-  IconSliders,
-  IconClipboard,
-  IconActivity,
 } from './components/Icons';
 
 const SPORT_META = {
   Football: {
-    image:
-      'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&q=80&w=1000',
     stats: ['Pace', 'Shooting', 'Passing', 'Dribbling', 'Defense'],
     career: ['Matches', 'Goals', 'Assists'],
-    tagline: 'Strikers, midfielders, and academy keepers across district leagues.',
+    tagline: 'District strikers, midfielders, and academy keepers.',
   },
   Cricket: {
-    image:
-      'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=1000',
     stats: ['Batting', 'Bowling', 'Fielding', 'Fitness', 'Stamina'],
     career: ['Matches', 'Runs', 'Wickets'],
-    tagline: 'All-rounders, pace bowlers, and top-order batters from regional clubs.',
+    tagline: 'Club all-rounders, seamers, and top-order batters.',
   },
   Hockey: {
-    image:
-      'https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?auto=format&fit=crop&q=80&w=1000',
     stats: ['Pace', 'Stickwork', 'Passing', 'Interception', 'Physical'],
     career: ['Matches', 'Goals', 'Assists'],
-    tagline: 'Field hockey prospects tracked from state academies and turf camps.',
+    tagline: 'Turf midfielders and forwards from state academies.',
   },
   Badminton: {
-    image:
-      'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&q=80&w=1000',
     stats: ['Smash', 'Agility', 'Endurance', 'NetPlay', 'Reflexes'],
     career: ['Tournaments', 'Wins', 'Losses'],
-    tagline: 'Junior singles and doubles specialists competing in state circuits.',
+    tagline: 'Junior singles and doubles players on state circuits.',
   },
 };
 
@@ -143,16 +131,16 @@ const MULTI_SPORT_DATA = [
 ];
 
 const UPCOMING_TRIALS_PREVIEW = [
-  { sport: 'Football', title: 'East Zone U-17 Open Selection Trial', city: 'Kolkata, WB', date: '18 Jan 2027', fee: 'Free entry' },
-  { sport: 'Cricket', title: 'District Pace & All-Rounder Camp', city: 'Kanpur, UP', date: '24 Jan 2027', fee: '₹250 kit fee' },
-  { sport: 'Hockey', title: 'Haryana Turf Midfielders Assessment', city: 'Sonipat, HR', date: '2 Feb 2027', fee: 'Free entry' },
+  { sport: 'Football', title: 'East Zone U-17 Open Selection Trial', city: 'Kolkata, WB', date: '18 JAN', fee: 'Free' },
+  { sport: 'Cricket', title: 'District Pace & All-Rounder Camp', city: 'Kanpur, UP', date: '24 JAN', fee: '₹250' },
+  { sport: 'Hockey', title: 'Haryana Turf Midfielders Assessment', city: 'Sonipat, HR', date: '02 FEB', fee: 'Free' },
 ];
 
-const TOOLKIT_CARDS = [
-  { title: 'Weighted Rating Calculator', desc: 'Score 5 sport-specific attributes and inspect a live radar chart.', icon: IconSliders },
-  { title: 'Age-Group Cutoff Checker', desc: 'Verify U-15, U-17, U-19, and U-21 eligibility from date of birth.', icon: IconCalendar },
-  { title: 'Fitness & HR Zones', desc: 'Calculate BMI, estimated max heart rate, and training zones.', icon: IconActivity },
-  { title: 'Trial-Day Checklist', desc: 'Check off documents and save match-day notes locally.', icon: IconClipboard },
+const BENCH_TOOLS = [
+  { code: '01', title: 'Player rating calculator', desc: 'Adjust weighted attributes and see what it takes to move up a tier.' },
+  { code: '02', title: 'Age-group cutoff check', desc: 'Verify U-15, U-17, U-19, and U-21 eligibility from date of birth.' },
+  { code: '03', title: 'Fitness & HR zones', desc: 'Quick BMI and heart-rate training bands for camp prep.' },
+  { code: '04', title: 'Trial-day checklist', desc: 'Kit list, ID papers, and sideline notes saved to your account.' },
 ];
 
 const NavigationHeader = () => {
@@ -170,14 +158,11 @@ const NavigationHeader = () => {
   ];
 
   return (
-    <nav className="bg-white border-b border-[#E2E0D8] sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2.5 shrink-0 tr-tap">
-          <div className="w-8 h-8 rounded-md bg-[#0F5132] text-white font-display font-bold text-lg flex items-center justify-center leading-none">
-            TR
-          </div>
-          <span className="font-display text-2xl font-bold text-[#14171A] tracking-tight leading-none">
-            TalentRadar
+    <nav className="bg-[#14171A] text-white border-b-2 border-[#F59E0B] sticky top-0 z-40">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-2 shrink-0 tr-tap">
+          <span className="font-display text-2xl font-extrabold uppercase tracking-tight leading-none text-white">
+            Talent<span className="text-[#F59E0B]">Radar</span>
           </span>
         </Link>
 
@@ -186,10 +171,10 @@ const NavigationHeader = () => {
             <Link
               key={link.path}
               to={link.path}
-              className={`tr-tap px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap ${
+              className={`tr-tap px-2.5 py-1 text-xs font-semibold uppercase tracking-wide whitespace-nowrap border-b-2 ${
                 isActive(link.path)
-                  ? 'bg-[#E8F3EC] text-[#0F5132]'
-                  : 'text-[#525860] hover:text-[#14171A] hover:bg-[#F6F5F1]'
+                  ? 'border-[#F59E0B] text-white'
+                  : 'border-transparent text-white/70 hover:text-white'
               }`}
             >
               {link.label}
@@ -200,7 +185,7 @@ const NavigationHeader = () => {
         <div className="flex items-center gap-2 shrink-0">
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button className="tr-tap px-3.5 py-1.5 rounded-md bg-[#0F5132] hover:bg-[#0B3D25] text-white text-xs font-semibold cursor-pointer whitespace-nowrap">
+              <button className="tr-tap px-3 py-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#14171A] text-xs font-bold uppercase tracking-wide cursor-pointer whitespace-nowrap">
                 Sign In
               </button>
             </SignInButton>
@@ -215,21 +200,23 @@ const NavigationHeader = () => {
 };
 
 const SiteFooter = () => (
-  <footer className="border-t border-[#E2E0D8] bg-white mt-16">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+  <footer className="border-t-2 border-[#14171A] bg-[#F6F5F1] mt-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
-        <div className="font-display text-2xl font-bold text-[#14171A]">TalentRadar</div>
-        <p className="text-xs text-[#7A8087] mt-1">
-          Grassroots multi-sport scouting directory, trials board, and coach toolkit.
+        <div className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#14171A]">
+          Talent<span className="text-[#B45309]">Radar</span>
+        </div>
+        <p className="text-xs text-[#3F454D] mt-1">
+          Local scouting sheets, open trial dates, and rating tools. Kanpur · India.
         </p>
       </div>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#525860]">
-        <Link to="/" className="hover:text-[#0F5132]">Directory</Link>
-        <Link to="/trials" className="hover:text-[#0F5132]">Trials</Link>
-        <Link to="/tools" className="hover:text-[#0F5132]">Tools</Link>
-        <Link to="/news" className="hover:text-[#0F5132]">News</Link>
-        <Link to="/about" className="hover:text-[#0F5132]">About</Link>
-        <Link to="/contact" className="hover:text-[#0F5132]">Contact</Link>
+      <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-wide text-[#3F454D]">
+        <Link to="/" className="hover:text-[#0B3D25]">Directory</Link>
+        <Link to="/trials" className="hover:text-[#0B3D25]">Trials</Link>
+        <Link to="/tools" className="hover:text-[#0B3D25]">Tools</Link>
+        <Link to="/news" className="hover:text-[#0B3D25]">News</Link>
+        <Link to="/about" className="hover:text-[#0B3D25]">About</Link>
+        <Link to="/contact" className="hover:text-[#0B3D25]">Contact</Link>
       </div>
     </div>
   </footer>
@@ -256,7 +243,7 @@ function MainPortalApp() {
           setTalentPool(data);
         }
       } catch {
-        // Keep seed dataset visible if backend isn't reachable
+        // Keep default local roster visible when API is offline
       }
     };
     fetchPlayers();
@@ -316,7 +303,7 @@ function MainPortalApp() {
   const handlePlayerSubmit = async (e) => {
     e.preventDefault();
     if (!isSignedIn) {
-      showToast('Please sign in first to register an athlete.');
+      showToast('Sign in first to save a player.');
       return;
     }
 
@@ -374,7 +361,7 @@ function MainPortalApp() {
       });
       setTalentPool((prev) => [savedRecord, ...prev]);
       resetForm();
-      showToast(`${savedRecord.name} saved to Neon database.`);
+      showToast(`${savedRecord.name} added to the board.`);
       setScreen('scoutDashboard');
     } catch (err) {
       showToast(err.message || 'Could not save athlete profile.');
@@ -387,6 +374,8 @@ function MainPortalApp() {
   const featuredPlayer =
     talentPool.find((p) => p.sport === selectedSport) || MULTI_SPORT_DATA[0];
 
+  const featuredAttributes = Object.entries(featuredPlayer.stats || {}).slice(0, 4);
+
   const topProspects = useMemo(
     () => [...talentPool].sort((a, b) => (b.overallScore || 0) - (a.overallScore || 0)).slice(0, 4),
     [talentPool]
@@ -395,298 +384,269 @@ function MainPortalApp() {
   return (
     <>
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#14171A] text-white text-xs font-medium px-4 py-3 rounded-lg shadow-lg">
+        <div className="fixed bottom-5 right-5 z-50 bg-[#14171A] text-white border-l-4 border-[#F59E0B] text-xs font-semibold px-4 py-3 shadow-lg">
           {toast}
         </div>
       )}
 
       {screen === 'landing' && (
         <>
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               <div className="lg:col-span-7">
-                <p
-                  className="tr-hero-in text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-3"
-                  style={{ '--hero-delay': '0ms' }}
-                >
-                  Grassroots Sports Scouting • India
-                </p>
                 <h1
-                  className="tr-hero-in font-display text-5xl sm:text-6xl font-extrabold text-[#14171A] leading-[0.98] tracking-tight"
-                  style={{ '--hero-delay': '60ms' }}
+                  className="tr-hero-in font-display text-5xl sm:text-7xl font-extrabold uppercase text-[#14171A] leading-[0.92] tracking-tight"
+                  style={{ '--hero-delay': '40ms' }}
                 >
-                  Real scouting data for players outside the metro spotlight.
+                  Find players coaches actually miss.
                 </h1>
                 <p
-                  className="tr-hero-in text-base text-[#3F454D] mt-5 max-w-xl leading-relaxed"
-                  style={{ '--hero-delay': '120ms' }}
+                  className="tr-hero-in text-base text-[#3F454D] mt-4 max-w-lg leading-snug font-medium"
+                  style={{ '--hero-delay': '90ms' }}
                 >
-                  TalentRadar gives coaches and academies across tier-2 and tier-3 cities one place to
-                  register athletes, review structured ratings, track open trials, and compare prospects
-                  side by side.
+                  One matchday sheet for district football, cricket, hockey, and badminton—no
+                  agents, no guesswork.
                 </p>
 
-                <div className="tr-hero-in mt-8" style={{ '--hero-delay': '170ms' }}>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#646B73] mb-2.5">
-                    Choose a sport
-                  </div>
-                  <div className="inline-flex flex-wrap gap-2">
+                <div className="tr-hero-in mt-6 border-b border-[#C9C6BC]" style={{ '--hero-delay': '140ms' }}>
+                  <div className="flex flex-wrap gap-6">
                     {Object.keys(SPORT_META).map((sport) => (
                       <button
                         key={sport}
                         onClick={() => setSelectedSport(sport)}
-                        className={`tr-tap px-4 py-2 rounded-lg text-sm font-medium border cursor-pointer ${
+                        className={`tr-tap pb-2.5 text-sm font-bold uppercase tracking-wide border-b-[3px] -mb-px cursor-pointer ${
                           selectedSport === sport
-                            ? 'bg-[#14171A] text-white border-[#14171A]'
-                            : 'bg-white text-[#3F454D] border-[#E2E0D8] hover:border-[#C9C6BC] hover:text-[#14171A]'
+                            ? 'border-[#0B3D25] text-[#0B3D25]'
+                            : 'border-transparent text-[#646B73] hover:text-[#14171A]'
                         }`}
                       >
                         {sport}
                       </button>
                     ))}
                   </div>
-                  <p className="text-xs text-[#646B73] mt-2.5">{activeMeta.tagline}</p>
                 </div>
+                <p className="text-xs font-medium text-[#3F454D] mt-2.5">{activeMeta.tagline}</p>
 
                 <div
-                  className="tr-hero-in flex flex-wrap items-center gap-3 mt-8"
-                  style={{ '--hero-delay': '220ms' }}
+                  className="tr-hero-in flex flex-wrap items-center gap-3 mt-6"
+                  style={{ '--hero-delay': '190ms' }}
                 >
                   <button
                     onClick={() => setScreen('scoutDashboard')}
-                    className="tr-tap inline-flex items-center gap-2 bg-[#0F5132] hover:bg-[#0B3D25] text-white font-semibold text-sm px-6 py-3 rounded-lg cursor-pointer"
+                    className="tr-tap inline-flex items-center gap-2 bg-[#0B3D25] hover:bg-[#14171A] text-white font-bold uppercase tracking-wide text-xs px-5 py-3 cursor-pointer"
                   >
-                    Browse {selectedSport} Directory <IconArrowRight size={16} />
+                    Open {selectedSport} Sheet <IconArrowRight size={15} />
                   </button>
                   <button
                     onClick={() => setScreen('playerForm')}
-                    className="tr-tap inline-flex items-center gap-2 bg-white hover:bg-[#FAF9F6] text-[#14171A] border border-[#E2E0D8] hover:border-[#C9C6BC] font-semibold text-sm px-6 py-3 rounded-lg cursor-pointer"
+                    className="tr-tap inline-flex items-center gap-2 bg-white hover:bg-[#EEEDE7] text-[#14171A] border-2 border-[#14171A] font-bold uppercase tracking-wide text-xs px-5 py-2.5 cursor-pointer"
                   >
-                    <IconPlus size={16} /> Register Athlete
+                    <IconPlus size={14} /> Add a Player
                   </button>
-                </div>
-
-                <div
-                  className="tr-hero-in grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-[#E2E0D8] max-w-lg"
-                  style={{ '--hero-delay': '260ms' }}
-                >
-                  <div>
-                    <div className="font-display text-3xl font-bold text-[#14171A] leading-none tabular-nums">
-                      4
-                    </div>
-                    <div className="text-xs text-[#646B73] mt-1">Core sports covered</div>
-                  </div>
-                  <div>
-                    <div className="font-display text-3xl font-bold text-[#14171A] leading-none tabular-nums">
-                      {talentPool.length}
-                    </div>
-                    <div className="text-xs text-[#646B73] mt-1">Active athlete profiles</div>
-                  </div>
-                  <div>
-                    <div className="font-display text-3xl font-bold text-[#14171A] leading-none tabular-nums">
-                      {new Set(talentPool.map((p) => p.location)).size}
-                    </div>
-                    <div className="text-xs text-[#646B73] mt-1">Regional hubs listed</div>
-                  </div>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 tr-hero-in" style={{ '--hero-delay': '140ms' }}>
-                <div className="tr-card-lift bg-white border border-[#E2E0D8] rounded-xl overflow-hidden shadow-xs">
-                  <div className="relative h-64 sm:h-72 bg-[#14171A] overflow-hidden">
-                    <img
-                      src={activeMeta.image}
-                      alt={`${selectedSport} match`}
-                      className="w-full h-full object-cover transition-opacity duration-300"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <span className="inline-block text-[11px] font-semibold uppercase tracking-wider bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded">
-                        Featured {selectedSport} Profile
-                      </span>
-                      <div className="flex items-end justify-between mt-2">
-                        <div>
-                          <div className="font-display text-3xl font-bold leading-none">
-                            {featuredPlayer.name}
-                          </div>
-                          <div className="text-xs text-white/85 mt-1 flex items-center gap-1.5">
-                            <span>{featuredPlayer.position}</span>
-                            <span>•</span>
-                            <span className="inline-flex items-center gap-1">
-                              <IconMapPin size={12} /> {featuredPlayer.location}
-                            </span>
-                          </div>
-                        </div>
-                        <div className="w-12 h-12 rounded-lg bg-white text-[#0F5132] font-display font-bold text-2xl flex items-center justify-center tabular-nums">
-                          {featuredPlayer.overallScore || 82}
-                        </div>
+              <div className="lg:col-span-5 tr-hero-in" style={{ '--hero-delay': '120ms' }}>
+                <article className="bg-white border-2 border-[#14171A] shadow-[6px_6px_0px_#0B3D25]">
+                  <div className="bg-[#0B3D25] text-white px-5 py-3.5 border-b-2 border-[#F59E0B] flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#F59E0B]">
+                        Scout Sheet · {selectedSport}
+                      </div>
+                      <h2 className="font-display text-3xl font-extrabold uppercase leading-none mt-0.5">
+                        {featuredPlayer.name}
+                      </h2>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-display text-5xl font-extrabold leading-none tabular-nums text-white">
+                        {featuredPlayer.overallScore || 82}
+                      </div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-white/75">
+                        OVR
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-5">
-                    <div className="flex items-center justify-between text-xs mb-3">
-                      <span className="text-[#3F454D] font-medium">{featuredPlayer.club}</span>
-                      {featuredPlayer.isVerified && (
-                        <span className="inline-flex items-center gap-1 text-[#0F5132] font-semibold">
-                          <IconCheckBadge size={13} /> Verified
-                        </span>
-                      )}
+                  <div className="p-5 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#3F454D] pb-3 border-b border-[#E2E0D8]">
+                      <span>{featuredPlayer.position} · {featuredPlayer.club}</span>
+                      <span className="inline-flex items-center gap-1 text-[#14171A]">
+                        <IconMapPin size={12} className="text-[#0B3D25]" />
+                        {featuredPlayer.location}
+                        {featuredPlayer.isVerified && (
+                          <IconCheckBadge size={13} className="text-[#0B3D25] ml-1" />
+                        )}
+                      </span>
                     </div>
-                    <div className="grid grid-cols-3 divide-x divide-[#EEEDE7] border border-[#E2E0D8] rounded-lg bg-[#FAF9F6]">
+
+                    <div className="space-y-2.5">
+                      {featuredAttributes.map(([label, val]) => (
+                        <div key={label} className="grid grid-cols-12 items-center gap-2">
+                          <span className="col-span-4 text-xs font-semibold text-[#14171A] uppercase tracking-wide">
+                            {label}
+                          </span>
+                          <div className="col-span-6 h-2 bg-[#EEEDE7] overflow-hidden">
+                            <div
+                              className="h-full bg-[#0B3D25]"
+                              style={{ width: `${Math.min(100, Number(val) || 0)}%` }}
+                            />
+                          </div>
+                          <span className="col-span-2 text-right font-display text-lg font-bold text-[#14171A] tabular-nums leading-none">
+                            {val}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-3 border-t-2 border-[#14171A] pt-3">
                       {[
                         { label: featuredPlayer.careerStats?.label1 || 'Matches', val: featuredPlayer.careerStats?.val1 ?? 0 },
                         { label: featuredPlayer.careerStats?.label2 || 'Goals', val: featuredPlayer.careerStats?.val2 ?? 0 },
                         { label: featuredPlayer.careerStats?.label3 || 'Assists', val: featuredPlayer.careerStats?.val3 ?? 0 },
-                      ].map((s) => (
-                        <div key={s.label} className="py-2.5 text-center">
-                          <div className="font-display text-xl font-bold text-[#14171A] leading-none tabular-nums">
+                      ].map((s, idx) => (
+                        <div
+                          key={s.label}
+                          className={`text-center ${idx > 0 ? 'border-l border-[#E2E0D8]' : ''}`}
+                        >
+                          <div className="font-display text-2xl font-extrabold text-[#14171A] leading-none tabular-nums">
                             {s.val}
                           </div>
-                          <div className="text-[11px] text-[#646B73] mt-0.5">{s.label}</div>
+                          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#646B73] mt-0.5">
+                            {s.label}
+                          </div>
                         </div>
                       ))}
                     </div>
                   </div>
-                </div>
+                </article>
               </div>
             </div>
           </section>
 
-          <KineticTicker />
+          <div className="mt-2">
+            <KineticTicker />
+          </div>
 
-          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
             <StorySection as="section" delay={0}>
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-1">
-                    Watchlist Leaderboard
-                  </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#14171A] leading-none">
-                    Highest-rated prospects
-                  </h2>
-                </div>
+              <div className="flex items-end justify-between gap-4 border-b-2 border-[#14171A] pb-2 mb-0">
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold uppercase text-[#14171A] leading-none">
+                  Top on the board
+                </h2>
                 <button
                   onClick={() => setScreen('scoutDashboard')}
-                  className="tr-tap inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132] hover:underline cursor-pointer"
+                  className="tr-tap inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[#0B3D25] hover:underline cursor-pointer"
                 >
-                  Open full directory <IconArrowRight size={15} />
+                  Full roster <IconArrowRight size={14} />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {topProspects.map((player) => (
+              <div className="divide-y divide-[#C9C6BC] border-b border-[#C9C6BC] bg-white">
+                {topProspects.map((player, idx) => (
                   <button
                     key={player.id}
                     onClick={() => {
                       setSelectedSport(player.sport);
                       setScreen('scoutDashboard');
                     }}
-                    className="tr-card-lift text-left bg-white border border-[#E2E0D8] rounded-xl p-5 hover:border-[#0F5132] cursor-pointer"
+                    className="tr-tap w-full text-left px-4 sm:px-5 py-4 hover:bg-[#FAF9F6] grid grid-cols-12 items-center gap-3 cursor-pointer"
                   >
-                    <div className="flex items-start justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EEEDE7] text-[#3F454D]">
-                        {player.sport}
-                      </span>
-                      <span className="font-display text-2xl font-bold text-[#0F5132] leading-none tabular-nums">
-                        {player.overallScore}
-                      </span>
+                    <span className="col-span-1 font-display text-xl font-bold text-[#646B73] tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div className="col-span-6 sm:col-span-5">
+                      <div className="font-display text-2xl font-extrabold text-[#14171A] leading-none flex items-center gap-1.5">
+                        {player.name}
+                        {player.isVerified && <IconCheckBadge size={14} className="text-[#0B3D25]" />}
+                      </div>
+                      <div className="text-xs text-[#3F454D] mt-0.5">{player.position}</div>
                     </div>
-                    <div className="font-display text-2xl font-bold text-[#14171A] leading-tight">
-                      {player.name}
-                    </div>
-                    <div className="text-xs text-[#3F454D] mt-0.5">{player.position}</div>
-                    <div className="text-xs text-[#646B73] mt-3 pt-3 border-t border-[#EEEDE7] flex items-center justify-between gap-2">
-                      <span className="truncate">{player.location}</span>
-                      {player.isVerified && <IconCheckBadge size={13} className="text-[#0F5132] shrink-0" />}
-                    </div>
+                    <span className="hidden sm:block sm:col-span-2 text-xs font-bold uppercase tracking-wide text-[#0B3D25]">
+                      {player.sport}
+                    </span>
+                    <span className="col-span-3 sm:col-span-2 text-xs text-[#3F454D] truncate">
+                      {player.location}
+                    </span>
+                    <span className="col-span-2 text-right font-display text-3xl font-extrabold text-[#14171A] tabular-nums leading-none">
+                      {player.overallScore}
+                    </span>
                   </button>
                 ))}
               </div>
             </StorySection>
 
-            <StorySection as="section" delay={60} className="pt-10 border-t border-[#E2E0D8]">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-1">
-                    Coach & Player Tools
-                  </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#14171A] leading-none">
-                    Built-in scouting utilities
+            <StorySection as="section" delay={50} className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <div className="lg:col-span-6">
+                <div className="flex items-end justify-between gap-4 border-b-2 border-[#14171A] pb-2">
+                  <h2 className="font-display text-3xl font-extrabold uppercase text-[#14171A] leading-none">
+                    Next open trials
                   </h2>
-                </div>
-                <Link
-                  to="/tools"
-                  className="tr-tap inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132] hover:underline"
-                >
-                  Open toolkit <IconArrowRight size={15} />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {TOOLKIT_CARDS.map(({ title, desc, icon: Icon }) => (
                   <Link
-                    key={title}
-                    to="/tools"
-                    className="tr-card-lift bg-white border border-[#E2E0D8] rounded-xl p-5 hover:border-[#C9C6BC] flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="w-9 h-9 rounded-lg bg-[#E8F3EC] text-[#0F5132] flex items-center justify-center mb-4">
-                        <Icon size={18} />
-                      </div>
-                      <h3 className="font-semibold text-sm text-[#14171A]">{title}</h3>
-                      <p className="text-xs text-[#3F454D] mt-1.5 leading-relaxed">{desc}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </StorySection>
-
-            <StorySection
-              as="section"
-              delay={100}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 border-t border-[#E2E0D8]"
-            >
-              <div className="lg:col-span-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-1">
-                  Trials Calendar
-                </p>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#14171A] leading-none">
-                  Upcoming open trials
-                </h2>
-                <p className="text-sm text-[#3F454D] mt-3 leading-relaxed">
-                  Track sample selection camps across regional hubs, bookmark dates to your account, or
-                  download an `.ics` reminder for your calendar.
-                </p>
-                <Link
-                  to="/trials"
-                  className="tr-tap inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132] hover:underline mt-4"
-                >
-                  View all trials <IconArrowRight size={15} />
-                </Link>
-              </div>
-
-              <div className="lg:col-span-8 bg-white border border-[#E2E0D8] rounded-xl divide-y divide-[#EEEDE7] overflow-hidden">
-                {UPCOMING_TRIALS_PREVIEW.map((t) => (
-                  <Link
-                    key={t.title}
                     to="/trials"
-                    className="tr-tap p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF9F6]"
+                    className="tr-tap inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[#0B3D25] hover:underline"
                   >
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0F5132]">
-                        {t.sport} • {t.date}
-                      </span>
-                      <div className="font-display text-2xl font-bold text-[#14171A] leading-tight mt-0.5">
-                        {t.title}
-                      </div>
-                      <div className="text-xs text-[#646B73] mt-0.5">{t.city}</div>
-                    </div>
-                    <span className="text-xs font-medium text-[#3F454D] bg-[#FAF9F6] border border-[#E2E0D8] px-3 py-1 rounded-full shrink-0 self-start sm:self-center">
-                      {t.fee}
-                    </span>
+                    All dates <IconArrowRight size={14} />
                   </Link>
-                ))}
+                </div>
+
+                <div className="divide-y divide-[#C9C6BC] border-b border-[#C9C6BC]">
+                  {UPCOMING_TRIALS_PREVIEW.map((t) => (
+                    <Link
+                      key={t.title}
+                      to="/trials"
+                      className="tr-tap py-4 flex items-start justify-between gap-4 hover:bg-white/70 px-2"
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className="w-14 shrink-0 text-center bg-[#0B3D25] text-white py-1.5 font-display font-bold text-lg leading-none tabular-nums">
+                          {t.date}
+                        </div>
+                        <div>
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">
+                            {t.sport} · {t.city}
+                          </div>
+                          <div className="font-display text-2xl font-bold text-[#14171A] leading-tight">
+                            {t.title}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold text-[#14171A] shrink-0 pt-1">
+                        {t.fee}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="flex items-end justify-between gap-4 border-b-2 border-[#14171A] pb-2">
+                  <h2 className="font-display text-3xl font-extrabold uppercase text-[#14171A] leading-none">
+                    Tools for the ground
+                  </h2>
+                  <Link
+                    to="/tools"
+                    className="tr-tap inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[#0B3D25] hover:underline"
+                  >
+                    Open bench <IconArrowRight size={14} />
+                  </Link>
+                </div>
+
+                <div className="divide-y divide-[#C9C6BC] border-b border-[#C9C6BC]">
+                  {BENCH_TOOLS.map((tool) => (
+                    <Link
+                      key={tool.code}
+                      to="/tools"
+                      className="tr-tap py-3.5 px-2 flex items-start gap-4 hover:bg-white/70"
+                    >
+                      <span className="font-display text-2xl font-extrabold text-[#B45309] tabular-nums leading-none pt-0.5">
+                        {tool.code}
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-bold text-[#14171A]">{tool.title}</h3>
+                        <p className="text-xs text-[#3F454D] mt-0.5">{tool.desc}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </StorySection>
           </main>
@@ -697,25 +657,25 @@ function MainPortalApp() {
         <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
           <button
             onClick={() => setScreen('landing')}
-            className="tr-tap inline-flex items-center gap-1.5 text-xs font-medium text-[#525860] hover:text-[#14171A] mb-6 cursor-pointer"
+            className="tr-tap inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#3F454D] hover:text-[#14171A] mb-6 cursor-pointer"
           >
-            <IconArrowLeft size={14} /> Back to home
+            <IconArrowLeft size={14} /> Back to sheet
           </button>
 
-          <div className="bg-white border border-[#E2E0D8] rounded-xl p-6 sm:p-8">
-            <div className="border-b border-[#EEEDE7] pb-5 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="bg-white border-2 border-[#14171A] p-6 sm:p-8 shadow-[6px_6px_0px_#0B3D25]">
+            <div className="border-b-2 border-[#14171A] pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <h1 className="font-display text-3xl font-bold text-[#14171A] leading-none">
-                  Register {selectedSport} Athlete
+                <h1 className="font-display text-4xl font-extrabold uppercase text-[#14171A] leading-none">
+                  Add {selectedSport} Player
                 </h1>
-                <p className="text-sm text-[#525860] mt-1.5">
-                  Profiles are saved to Neon PostgreSQL and appear immediately in the directory.
+                <p className="text-xs text-[#3F454D] mt-1.5">
+                  Profiles go straight onto the roster after you sign in.
                 </p>
               </div>
               <select
                 value={selectedSport}
                 onChange={(e) => setSelectedSport(e.target.value)}
-                className="bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3 py-2 text-sm font-medium text-[#14171A] outline-none focus:border-[#0F5132] cursor-pointer"
+                className="bg-[#F6F5F1] border border-[#14171A] px-3 py-2 text-xs font-bold uppercase text-[#14171A] outline-none cursor-pointer"
               >
                 {Object.keys(SPORT_META).map((s) => (
                   <option key={s} value={s}>
@@ -726,12 +686,12 @@ function MainPortalApp() {
             </div>
 
             {!isSignedIn && (
-              <div className="mb-6 p-4 rounded-lg bg-[#FEF3E2] border border-[#B45309]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p className="text-xs font-medium text-[#B45309]">
-                  Sign in with Clerk before submitting so this profile is linked to your account.
+              <div className="mb-6 p-4 bg-[#FEF3E2] border-l-4 border-[#B45309] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-xs font-semibold text-[#92400E]">
+                  Sign in before submitting so this profile is tied to your account.
                 </p>
                 <SignInButton mode="modal">
-                  <button className="tr-tap px-3.5 py-1.5 rounded-md bg-[#14171A] text-white text-xs font-semibold cursor-pointer shrink-0">
+                  <button className="tr-tap px-3.5 py-1.5 bg-[#14171A] text-white text-xs font-bold uppercase cursor-pointer shrink-0">
                     Sign In
                   </button>
                 </SignInButton>
@@ -741,7 +701,7 @@ function MainPortalApp() {
             <form onSubmit={handlePlayerSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     Full Name
                   </label>
                   <input
@@ -750,12 +710,12 @@ function MainPortalApp() {
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132]"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
                     placeholder="e.g. Rohan Verma"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">Age</label>
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">Age</label>
                   <input
                     required
                     type="number"
@@ -764,7 +724,7 @@ function MainPortalApp() {
                     name="age"
                     value={formData.age}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132] tabular-nums"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
                     placeholder="18"
                   />
                 </div>
@@ -772,7 +732,7 @@ function MainPortalApp() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     Position / Role
                   </label>
                   <input
@@ -781,12 +741,12 @@ function MainPortalApp() {
                     name="position"
                     value={formData.position}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132]"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
                     placeholder="e.g. Forward / Striker"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     Preferred Foot / Hand
                   </label>
                   <input
@@ -795,7 +755,7 @@ function MainPortalApp() {
                     name="preferredFoot"
                     value={formData.preferredFoot}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132]"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
                     placeholder="Right Foot"
                   />
                 </div>
@@ -803,7 +763,7 @@ function MainPortalApp() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     Height (cm)
                   </label>
                   <input
@@ -812,12 +772,12 @@ function MainPortalApp() {
                     name="height"
                     value={formData.height}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132] tabular-nums"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
                     placeholder="178"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     Weight (kg)
                   </label>
                   <input
@@ -826,12 +786,12 @@ function MainPortalApp() {
                     name="weight"
                     value={formData.weight}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132] tabular-nums"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
                     placeholder="70"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     City / State
                   </label>
                   <input
@@ -840,7 +800,7 @@ function MainPortalApp() {
                     name="location"
                     value={formData.location}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132]"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
                     placeholder="Kanpur, IN"
                   />
                 </div>
@@ -848,7 +808,7 @@ function MainPortalApp() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     Current Club / Academy
                   </label>
                   <input
@@ -856,12 +816,12 @@ function MainPortalApp() {
                     name="club"
                     value={formData.club}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132]"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
                     placeholder="Free Agent"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     Highlight Video (YouTube URL)
                   </label>
                   <input
@@ -869,20 +829,20 @@ function MainPortalApp() {
                     name="videoUrl"
                     value={formData.videoUrl}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132]"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
                     placeholder="https://youtube.com/watch?v=..."
                   />
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#EEEDE7]">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#7A8087] mb-3">
+              <div className="pt-4 border-t border-[#E2E0D8]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B3D25] mb-3">
                   Season Numbers
                 </h3>
                 <div className="grid grid-cols-3 gap-4">
                   {activeMeta.career.map((label, idx) => (
                     <div key={label}>
-                      <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#3F454D] mb-1.5">
                         {label}
                       </label>
                       <input
@@ -891,7 +851,7 @@ function MainPortalApp() {
                         name={`cStat${idx + 1}`}
                         value={formData[`cStat${idx + 1}`]}
                         onChange={handleInputChange}
-                        className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3 py-2 text-sm text-[#14171A] outline-none focus:border-[#0F5132] tabular-nums"
+                        className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3 py-2 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
                         placeholder="0"
                       />
                     </div>
@@ -899,9 +859,9 @@ function MainPortalApp() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#EEEDE7]">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#7A8087] mb-3">
-                  Self-Assessed Ratings (0 – 100)
+              <div className="pt-4 border-t border-[#E2E0D8]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B3D25] mb-3">
+                  Self-Assessed Ratings (20 – 99)
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                   {activeMeta.stats.map((label, idx) => {
@@ -909,8 +869,8 @@ function MainPortalApp() {
                     return (
                       <div key={label}>
                         <div className="flex justify-between text-xs mb-1">
-                          <span className="font-medium text-[#525860]">{label}</span>
-                          <span className="font-semibold text-[#14171A] tabular-nums">
+                          <span className="font-semibold text-[#14171A]">{label}</span>
+                          <span className="font-bold text-[#0B3D25] tabular-nums">
                             {formData[key]}
                           </span>
                         </div>
@@ -921,7 +881,7 @@ function MainPortalApp() {
                           name={key}
                           value={formData[key]}
                           onChange={handleInputChange}
-                          className="w-full accent-[#0F5132] cursor-pointer"
+                          className="w-full accent-[#0B3D25] cursor-pointer"
                         />
                       </div>
                     );
@@ -929,9 +889,9 @@ function MainPortalApp() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#EEEDE7] grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="pt-4 border-t border-[#E2E0D8] grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     Contact Email
                   </label>
                   <input
@@ -940,12 +900,12 @@ function MainPortalApp() {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132]"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
                     placeholder="athlete@example.com"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525860] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
                     Phone Number
                   </label>
                   <input
@@ -954,7 +914,7 @@ function MainPortalApp() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#E2E0D8] rounded-lg px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0F5132] tabular-nums"
+                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
                     placeholder="+91 98765 43210"
                   />
                 </div>
@@ -963,9 +923,9 @@ function MainPortalApp() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="tr-tap w-full bg-[#0F5132] hover:bg-[#0B3D25] disabled:opacity-60 text-white font-semibold py-3 rounded-lg text-sm cursor-pointer"
+                className="tr-tap w-full bg-[#0B3D25] hover:bg-[#14171A] disabled:opacity-60 text-white font-bold uppercase tracking-wide py-3 text-xs cursor-pointer"
               >
-                {submitting ? 'Saving to Neon...' : 'Save Athlete Profile'}
+                {submitting ? 'Saving...' : 'Save Player to Board'}
               </button>
             </form>
           </div>
@@ -1006,6 +966,7 @@ export default function App() {
     </Router>
   );
 }
+
 
 
 
