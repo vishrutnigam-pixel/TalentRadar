@@ -82,6 +82,7 @@ const mapTrial = (row) => ({
   createdBy: row.created_by || null,
 });
 
+// Health check
 app.get('/api/health', async (_req, res) => {
   try {
     await pool.query('SELECT 1');
@@ -91,6 +92,7 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+// ---------- Players ----------
 app.get('/api/players', async (req, res) => {
   try {
     const { sport } = req.query;
@@ -109,9 +111,22 @@ app.get('/api/players', async (req, res) => {
 app.post('/api/players', requireApiAuth, async (req, res) => {
   try {
     const {
-      sport, name, age, position, preferredFoot, height, weight,
-      location, club, marketValue, overallScore, stats, scoutNotes,
-      careerStats, contact, videoUrl,
+      sport,
+      name,
+      age,
+      position,
+      preferredFoot,
+      height,
+      weight,
+      location,
+      club,
+      marketValue,
+      overallScore,
+      stats,
+      scoutNotes,
+      careerStats,
+      contact,
+      videoUrl,
     } = req.body;
 
     if (!sport || !name || !location) {
@@ -172,6 +187,7 @@ app.delete('/api/players/:id', requireApiAuth, async (req, res) => {
   }
 });
 
+// ---------- Shortlists (per signed-in user) ----------
 app.get('/api/shortlist', requireApiAuth, async (req, res) => {
   try {
     const result = await pool.query(
@@ -217,6 +233,7 @@ app.post('/api/shortlist/:playerId', requireApiAuth, async (req, res) => {
   }
 });
 
+// ---------- Trials ----------
 app.get('/api/trials', async (req, res) => {
   try {
     const { sport } = req.query;
@@ -263,6 +280,7 @@ app.post('/api/trials', requireApiAuth, async (req, res) => {
   }
 });
 
+// ---------- Saved Trials (per signed-in user) ----------
 app.get('/api/saved-trials', requireApiAuth, async (req, res) => {
   try {
     const result = await pool.query('SELECT trial_id FROM saved_trials WHERE user_id = $1', [
@@ -304,6 +322,7 @@ app.post('/api/saved-trials/:trialId', requireApiAuth, async (req, res) => {
   }
 });
 
+// ---------- Tools Workspace (Checklist + Field Notes per user) ----------
 app.get('/api/workspace', requireApiAuth, async (req, res) => {
   try {
     const result = await pool.query(
@@ -340,6 +359,7 @@ app.put('/api/workspace', requireApiAuth, async (req, res) => {
   }
 });
 
+// ---------- Contact Messages ----------
 app.post('/api/contact', async (req, res) => {
   try {
     const { name, email, topic, message } = req.body;
@@ -366,7 +386,12 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`TalentRadar API running on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`TalentRadar API running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
+
 
