@@ -7,8 +7,8 @@
   --border-hairline: #E2E0D8;
   --border-strong: #C9C6BC;
   --ink-primary: #14171A;
-  --ink-secondary: #3F454D;
-  --ink-muted: #646B73;
+  --ink-secondary: #1F2428;
+  --ink-muted: #2B3137;
   --accent-turf: #0F5132;
   --accent-turf-hover: #0B3D25;
   --accent-turf-soft: #E8F3EC;
@@ -79,7 +79,7 @@
   to { transform: scaleX(1); }
 }
 
-/* 2. Graceful "What's Brewing" Dialog & Live Pulse */
+/* 2. Dialog & Live Pulse */
 .tr-live-ping {
   animation: tr-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
@@ -120,13 +120,13 @@
   }
 }
 
-/* 3. Scroll-Driven Story Reveals */
+/* 3. Fast Scroll-Driven Story Reveals */
 .tr-story-reveal {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  opacity: 0.25;
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 520ms var(--ease-snappy),
-    transform 520ms var(--ease-snappy);
+    opacity 320ms var(--ease-snappy),
+    transform 320ms var(--ease-snappy);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -142,18 +142,18 @@
     transition: none;
     animation: tr-story-rise linear both;
     animation-timeline: view();
-    animation-range: entry 4% cover 28%;
+    animation-range: entry 0% cover 14%;
   }
 }
 
 @keyframes tr-story-rise {
   from {
-    opacity: 0;
-    transform: translate3d(0, 28px, 0) scale(0.985);
+    opacity: 0.35;
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -187,14 +187,14 @@
 }
 
 .tr-hero-in {
-  animation: tr-hero-rise 480ms var(--ease-snappy) both;
+  animation: tr-hero-rise 380ms var(--ease-snappy) both;
   animation-delay: var(--hero-delay, 0ms);
 }
 
 @keyframes tr-hero-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -237,6 +237,7 @@
   }
   body { background: #ffffff !important; }
 }
+
 
 
 
