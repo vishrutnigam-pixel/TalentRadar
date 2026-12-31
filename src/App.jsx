@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react
 import { Show, SignInButton, UserButton, useAuth } from '@clerk/react';
 import ScoutFeed from './components/ScoutFeed';
 import ScrollProgressBar from './components/ScrollProgressBar';
-import KineticTicker from './components/KineticTicker';
 import StorySection from './components/StorySection';
 import About from './pages/About';
 import Testimonials from './pages/Testimonials';
@@ -22,21 +21,29 @@ import {
 
 const SPORT_META = {
   Football: {
+    image:
+      'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&q=80&w=1000',
     stats: ['Pace', 'Shooting', 'Passing', 'Dribbling', 'Defense'],
     career: ['Matches', 'Goals', 'Assists'],
     tagline: 'District strikers, midfielders, and academy keepers.',
   },
   Cricket: {
+    image:
+      'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=1000',
     stats: ['Batting', 'Bowling', 'Fielding', 'Fitness', 'Stamina'],
     career: ['Matches', 'Runs', 'Wickets'],
     tagline: 'Club all-rounders, seamers, and top-order batters.',
   },
   Hockey: {
+    image:
+      'https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?auto=format&fit=crop&q=80&w=1000',
     stats: ['Pace', 'Stickwork', 'Passing', 'Interception', 'Physical'],
     career: ['Matches', 'Goals', 'Assists'],
     tagline: 'Turf midfielders and forwards from state academies.',
   },
   Badminton: {
+    image:
+      'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&q=80&w=1000',
     stats: ['Smash', 'Agility', 'Endurance', 'NetPlay', 'Reflexes'],
     career: ['Tournaments', 'Wins', 'Losses'],
     tagline: 'Junior singles and doubles players on state circuits.',
@@ -58,6 +65,8 @@ const MULTI_SPORT_DATA = [
     marketValue: '₹4.5 L',
     isVerified: true,
     overallScore: 84,
+    ratedBy: 'Coach R. Banerjee',
+    lastMatch: '14 Dec 2026',
     stats: { Pace: 91, Shooting: 85, Passing: 72, Dribbling: 78, Defense: 35, Physical: 76 },
     scoutNotes:
       'Clinical finisher inside the penalty area with strong acceleration in transition. Needs further development in link-up play with deeper midfielders.',
@@ -79,6 +88,8 @@ const MULTI_SPORT_DATA = [
     marketValue: '₹5.0 L',
     isVerified: true,
     overallScore: 82,
+    ratedBy: 'Coach S. Tiwari',
+    lastMatch: '19 Dec 2026',
     stats: { Batting: 88, Bowling: 74, Fielding: 85, Fitness: 80, Stamina: 78, Reflexes: 81 },
     scoutNotes:
       'Clean striker through mid-on and cover. Consistently clocks 135+ km/h with disciplined seam presentation in the powerplay.',
@@ -100,6 +111,8 @@ const MULTI_SPORT_DATA = [
     marketValue: '₹2.8 L',
     isVerified: true,
     overallScore: 81,
+    ratedBy: 'Coach H. Gill',
+    lastMatch: '11 Dec 2026',
     stats: { Pace: 89, Stickwork: 91, Passing: 84, Interception: 76, Physical: 82, Vision: 88 },
     scoutNotes:
       'High-volume distributor with reliable spatial awareness in crowded midfield channels. Effective on penalty-corner variations.',
@@ -121,6 +134,8 @@ const MULTI_SPORT_DATA = [
     marketValue: 'Open Tier',
     isVerified: false,
     overallScore: 87,
+    ratedBy: 'Self-reported (pending check)',
+    lastMatch: '08 Dec 2026',
     stats: { Smash: 92, Agility: 95, Endurance: 88, NetPlay: 84, Reflexes: 91, Tactical: 86 },
     scoutNotes:
       'Sharp court coverage and quick lateral recovery. Uses a steep down-the-line smash effectively to close out long rallies.',
@@ -174,7 +189,7 @@ const NavigationHeader = () => {
               className={`tr-tap px-2.5 py-1 text-xs font-semibold uppercase tracking-wide whitespace-nowrap border-b-2 ${
                 isActive(link.path)
                   ? 'border-[#F59E0B] text-white'
-                  : 'border-transparent text-white/70 hover:text-white'
+                  : 'border-transparent text-white/75 hover:text-white'
               }`}
             >
               {link.label}
@@ -200,17 +215,17 @@ const NavigationHeader = () => {
 };
 
 const SiteFooter = () => (
-  <footer className="border-t-2 border-[#14171A] bg-[#F6F5F1] mt-16">
+  <footer className="border-t-2 border-[#14171A] bg-[#F6F5F1] mt-14">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
         <div className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#14171A]">
           Talent<span className="text-[#B45309]">Radar</span>
         </div>
-        <p className="text-xs text-[#3F454D] mt-1">
+        <p className="text-xs font-medium text-[#1F2428] mt-1">
           Local scouting sheets, open trial dates, and rating tools. Kanpur · India.
         </p>
       </div>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-wide text-[#3F454D]">
+      <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-wide text-[#1F2428]">
         <Link to="/" className="hover:text-[#0B3D25]">Directory</Link>
         <Link to="/trials" className="hover:text-[#0B3D25]">Trials</Link>
         <Link to="/tools" className="hover:text-[#0B3D25]">Tools</Link>
@@ -375,6 +390,10 @@ function MainPortalApp() {
     talentPool.find((p) => p.sport === selectedSport) || MULTI_SPORT_DATA[0];
 
   const featuredAttributes = Object.entries(featuredPlayer.stats || {}).slice(0, 4);
+  const ratedByLine =
+    featuredPlayer.ratedBy ||
+    (featuredPlayer.isVerified ? 'District scout check' : 'Self-reported (pending check)');
+  const lastMatchLine = featuredPlayer.lastMatch || 'Date pending';
 
   const topProspects = useMemo(
     () => [...talentPool].sort((a, b) => (b.overallScore || 0) - (a.overallScore || 0)).slice(0, 4),
@@ -391,24 +410,23 @@ function MainPortalApp() {
 
       {screen === 'landing' && (
         <>
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               <div className="lg:col-span-7">
                 <h1
                   className="tr-hero-in font-display text-5xl sm:text-7xl font-extrabold uppercase text-[#14171A] leading-[0.92] tracking-tight"
-                  style={{ '--hero-delay': '40ms' }}
+                  style={{ '--hero-delay': '30ms' }}
                 >
                   Find players coaches actually miss.
                 </h1>
                 <p
-                  className="tr-hero-in text-base text-[#3F454D] mt-4 max-w-lg leading-snug font-medium"
-                  style={{ '--hero-delay': '90ms' }}
+                  className="tr-hero-in text-lg text-[#1F2428] mt-4 max-w-lg leading-snug font-medium"
+                  style={{ '--hero-delay': '70ms' }}
                 >
-                  One matchday sheet for district football, cricket, hockey, and badminton—no
-                  agents, no guesswork.
+                  Trials, stats, and match records from district grounds.
                 </p>
 
-                <div className="tr-hero-in mt-6 border-b border-[#C9C6BC]" style={{ '--hero-delay': '140ms' }}>
+                <div className="tr-hero-in mt-6 border-b border-[#14171A]/30" style={{ '--hero-delay': '110ms' }}>
                   <div className="flex flex-wrap gap-6">
                     {Object.keys(SPORT_META).map((sport) => (
                       <button
@@ -417,7 +435,7 @@ function MainPortalApp() {
                         className={`tr-tap pb-2.5 text-sm font-bold uppercase tracking-wide border-b-[3px] -mb-px cursor-pointer ${
                           selectedSport === sport
                             ? 'border-[#0B3D25] text-[#0B3D25]'
-                            : 'border-transparent text-[#646B73] hover:text-[#14171A]'
+                            : 'border-transparent text-[#2B3137] hover:text-[#14171A]'
                         }`}
                       >
                         {sport}
@@ -425,11 +443,11 @@ function MainPortalApp() {
                     ))}
                   </div>
                 </div>
-                <p className="text-xs font-medium text-[#3F454D] mt-2.5">{activeMeta.tagline}</p>
+                <p className="text-xs font-semibold text-[#1F2428] mt-2.5">{activeMeta.tagline}</p>
 
                 <div
                   className="tr-hero-in flex flex-wrap items-center gap-3 mt-6"
-                  style={{ '--hero-delay': '190ms' }}
+                  style={{ '--hero-delay': '150ms' }}
                 >
                   <button
                     onClick={() => setScreen('scoutDashboard')}
@@ -444,11 +462,27 @@ function MainPortalApp() {
                     <IconPlus size={14} /> Add a Player
                   </button>
                 </div>
+
+                <p className="tr-hero-in text-xs font-medium text-[#1F2428] mt-4" style={{ '--hero-delay': '190ms' }}>
+                  {UPCOMING_TRIALS_PREVIEW.length} open trials listed this month —{' '}
+                  <Link to="/trials" className="font-bold text-[#0B3D25] underline underline-offset-2 hover:text-[#14171A]">
+                    see dates in Trials
+                  </Link>
+                  .
+                </p>
               </div>
 
-              <div className="lg:col-span-5 tr-hero-in" style={{ '--hero-delay': '120ms' }}>
+              <div className="lg:col-span-5 tr-hero-in" style={{ '--hero-delay': '90ms' }}>
                 <article className="bg-white border-2 border-[#14171A] shadow-[6px_6px_0px_#0B3D25]">
-                  <div className="bg-[#0B3D25] text-white px-5 py-3.5 border-b-2 border-[#F59E0B] flex items-center justify-between gap-3">
+                  <div className="h-44 sm:h-48 w-full overflow-hidden border-b-2 border-[#14171A] bg-[#14171A]">
+                    <img
+                      src={activeMeta.image}
+                      alt={`${selectedSport} action from match ground`}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+
+                  <div className="bg-[#0B3D25] text-white px-5 py-3 border-b-2 border-[#F59E0B] flex items-center justify-between gap-3">
                     <div>
                       <div className="text-[11px] font-bold uppercase tracking-wider text-[#F59E0B]">
                         Scout Sheet · {selectedSport}
@@ -461,37 +495,42 @@ function MainPortalApp() {
                       <div className="font-display text-5xl font-extrabold leading-none tabular-nums text-white">
                         {featuredPlayer.overallScore || 82}
                       </div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-white/75">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-white/90">
                         OVR
                       </div>
                     </div>
                   </div>
 
                   <div className="p-5 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#3F454D] pb-3 border-b border-[#E2E0D8]">
-                      <span>{featuredPlayer.position} · {featuredPlayer.club}</span>
-                      <span className="inline-flex items-center gap-1 text-[#14171A]">
-                        <IconMapPin size={12} className="text-[#0B3D25]" />
-                        {featuredPlayer.location}
-                        {featuredPlayer.isVerified && (
-                          <IconCheckBadge size={13} className="text-[#0B3D25] ml-1" />
-                        )}
-                      </span>
+                    <div className="space-y-1 pb-3 border-b border-[#C9C6BC]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#14171A]">
+                        <span>{featuredPlayer.position} · {featuredPlayer.club}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <IconMapPin size={12} className="text-[#0B3D25]" />
+                          {featuredPlayer.location}
+                          {featuredPlayer.isVerified && (
+                            <IconCheckBadge size={13} className="text-[#0B3D25] ml-1" />
+                          )}
+                        </span>
+                      </div>
+                      <p className="text-xs font-medium text-[#1F2428]">
+                        {ratedByLine} · Last match {lastMatchLine}
+                      </p>
                     </div>
 
                     <div className="space-y-2.5">
                       {featuredAttributes.map(([label, val]) => (
                         <div key={label} className="grid grid-cols-12 items-center gap-2">
-                          <span className="col-span-4 text-xs font-semibold text-[#14171A] uppercase tracking-wide">
+                          <span className="col-span-4 text-xs font-bold text-[#14171A] uppercase tracking-wide">
                             {label}
                           </span>
-                          <div className="col-span-6 h-2 bg-[#EEEDE7] overflow-hidden">
+                          <div className="col-span-6 h-2 bg-[#E2E0D8] overflow-hidden">
                             <div
                               className="h-full bg-[#0B3D25]"
                               style={{ width: `${Math.min(100, Number(val) || 0)}%` }}
                             />
                           </div>
-                          <span className="col-span-2 text-right font-display text-lg font-bold text-[#14171A] tabular-nums leading-none">
+                          <span className="col-span-2 text-right font-display text-lg font-extrabold text-[#14171A] tabular-nums leading-none">
                             {val}
                           </span>
                         </div>
@@ -506,12 +545,12 @@ function MainPortalApp() {
                       ].map((s, idx) => (
                         <div
                           key={s.label}
-                          className={`text-center ${idx > 0 ? 'border-l border-[#E2E0D8]' : ''}`}
+                          className={`text-center ${idx > 0 ? 'border-l border-[#C9C6BC]' : ''}`}
                         >
                           <div className="font-display text-2xl font-extrabold text-[#14171A] leading-none tabular-nums">
                             {s.val}
                           </div>
-                          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#646B73] mt-0.5">
+                          <div className="text-[11px] font-bold uppercase tracking-wide text-[#1F2428] mt-0.5">
                             {s.label}
                           </div>
                         </div>
@@ -523,11 +562,7 @@ function MainPortalApp() {
             </div>
           </section>
 
-          <div className="mt-2">
-            <KineticTicker />
-          </div>
-
-          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
             <StorySection as="section" delay={0}>
               <div className="flex items-end justify-between gap-4 border-b-2 border-[#14171A] pb-2 mb-0">
                 <h2 className="font-display text-3xl sm:text-4xl font-extrabold uppercase text-[#14171A] leading-none">
@@ -551,7 +586,7 @@ function MainPortalApp() {
                     }}
                     className="tr-tap w-full text-left px-4 sm:px-5 py-4 hover:bg-[#FAF9F6] grid grid-cols-12 items-center gap-3 cursor-pointer"
                   >
-                    <span className="col-span-1 font-display text-xl font-bold text-[#646B73] tabular-nums">
+                    <span className="col-span-1 font-display text-xl font-bold text-[#1F2428] tabular-nums">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <div className="col-span-6 sm:col-span-5">
@@ -559,12 +594,12 @@ function MainPortalApp() {
                         {player.name}
                         {player.isVerified && <IconCheckBadge size={14} className="text-[#0B3D25]" />}
                       </div>
-                      <div className="text-xs text-[#3F454D] mt-0.5">{player.position}</div>
+                      <div className="text-xs font-medium text-[#1F2428] mt-0.5">{player.position}</div>
                     </div>
                     <span className="hidden sm:block sm:col-span-2 text-xs font-bold uppercase tracking-wide text-[#0B3D25]">
                       {player.sport}
                     </span>
-                    <span className="col-span-3 sm:col-span-2 text-xs text-[#3F454D] truncate">
+                    <span className="col-span-3 sm:col-span-2 text-xs font-semibold text-[#1F2428] truncate">
                       {player.location}
                     </span>
                     <span className="col-span-2 text-right font-display text-3xl font-extrabold text-[#14171A] tabular-nums leading-none">
@@ -575,7 +610,7 @@ function MainPortalApp() {
               </div>
             </StorySection>
 
-            <StorySection as="section" delay={50} className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <StorySection as="section" delay={40} className="grid grid-cols-1 lg:grid-cols-12 gap-10">
               <div className="lg:col-span-6">
                 <div className="flex items-end justify-between gap-4 border-b-2 border-[#14171A] pb-2">
                   <h2 className="font-display text-3xl font-extrabold uppercase text-[#14171A] leading-none">
@@ -642,7 +677,7 @@ function MainPortalApp() {
                       </span>
                       <div>
                         <h3 className="text-sm font-bold text-[#14171A]">{tool.title}</h3>
-                        <p className="text-xs text-[#3F454D] mt-0.5">{tool.desc}</p>
+                        <p className="text-xs font-medium text-[#1F2428] mt-0.5">{tool.desc}</p>
                       </div>
                     </Link>
                   ))}
@@ -657,7 +692,7 @@ function MainPortalApp() {
         <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
           <button
             onClick={() => setScreen('landing')}
-            className="tr-tap inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#3F454D] hover:text-[#14171A] mb-6 cursor-pointer"
+            className="tr-tap inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#1F2428] hover:text-[#14171A] mb-6 cursor-pointer"
           >
             <IconArrowLeft size={14} /> Back to sheet
           </button>
@@ -668,7 +703,7 @@ function MainPortalApp() {
                 <h1 className="font-display text-4xl font-extrabold uppercase text-[#14171A] leading-none">
                   Add {selectedSport} Player
                 </h1>
-                <p className="text-xs text-[#3F454D] mt-1.5">
+                <p className="text-xs font-medium text-[#1F2428] mt-1.5">
                   Profiles go straight onto the roster after you sign in.
                 </p>
               </div>
@@ -701,7 +736,7 @@ function MainPortalApp() {
             <form onSubmit={handlePlayerSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     Full Name
                   </label>
                   <input
@@ -715,7 +750,7 @@ function MainPortalApp() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">Age</label>
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">Age</label>
                   <input
                     required
                     type="number"
@@ -732,7 +767,7 @@ function MainPortalApp() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     Position / Role
                   </label>
                   <input
@@ -746,7 +781,7 @@ function MainPortalApp() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     Preferred Foot / Hand
                   </label>
                   <input
@@ -763,7 +798,7 @@ function MainPortalApp() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     Height (cm)
                   </label>
                   <input
@@ -777,7 +812,7 @@ function MainPortalApp() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     Weight (kg)
                   </label>
                   <input
@@ -791,7 +826,7 @@ function MainPortalApp() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     City / State
                   </label>
                   <input
@@ -808,7 +843,7 @@ function MainPortalApp() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     Current Club / Academy
                   </label>
                   <input
@@ -821,7 +856,7 @@ function MainPortalApp() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     Highlight Video (YouTube URL)
                   </label>
                   <input
@@ -842,7 +877,7 @@ function MainPortalApp() {
                 <div className="grid grid-cols-3 gap-4">
                   {activeMeta.career.map((label, idx) => (
                     <div key={label}>
-                      <label className="block text-xs font-semibold text-[#3F454D] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#1F2428] mb-1.5">
                         {label}
                       </label>
                       <input
@@ -891,7 +926,7 @@ function MainPortalApp() {
 
               <div className="pt-4 border-t border-[#E2E0D8] grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     Contact Email
                   </label>
                   <input
@@ -905,7 +940,7 @@ function MainPortalApp() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#3F454D] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
                     Phone Number
                   </label>
                   <input
@@ -966,6 +1001,7 @@ export default function App() {
     </Router>
   );
 }
+
 
 
 
