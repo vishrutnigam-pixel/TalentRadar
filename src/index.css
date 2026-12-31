@@ -75,45 +75,48 @@
 }
 
 @keyframes tr-scale-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* 2. Graceful "What's Brewing" Dialog & Live Pulse */
+.tr-live-ping {
+  animation: tr-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes tr-ping {
+  75%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.tr-dialog-backdrop {
+  animation: tr-fade-in 220ms var(--ease-snappy) both;
+}
+
+.tr-dialog-panel {
+  animation: tr-dialog-rise 300ms var(--ease-snappy) both;
+}
+
+.tr-dialog-item {
+  animation: tr-hero-rise 320ms var(--ease-snappy) both;
+  animation-delay: var(--item-delay, 0ms);
+}
+
+@keyframes tr-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tr-dialog-rise {
   from {
-    transform: scaleX(0);
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.96);
   }
   to {
-    transform: scaleX(1);
-  }
-}
-
-/* 2. Kinetic Type Ticker */
-.tr-kinetic-strip {
-  position: relative;
-  overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 3px solid var(--accent-amber-bright);
-  background: var(--accent-turf-hover);
-  color: #FFFFFF;
-}
-
-.tr-kinetic-track {
-  display: flex;
-  width: max-content;
-  align-items: center;
-  gap: 2.5rem;
-  padding: 0.7rem 0;
-  animation: tr-marquee 26s linear infinite;
-  will-change: transform;
-}
-
-.tr-kinetic-strip:hover .tr-kinetic-track,
-.tr-kinetic-strip:focus-within .tr-kinetic-track {
-  animation-play-state: paused;
-}
-
-@keyframes tr-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -201,11 +204,12 @@
 
 /* 5. Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 
-  .tr-kinetic-track,
+  .tr-live-ping,
+  .tr-dialog-backdrop,
+  .tr-dialog-panel,
+  .tr-dialog-item,
   .tr-hero-in,
   .tr-story-reveal.tr-story-css,
   .tr-scroll-rail-fill {
@@ -228,13 +232,11 @@
   nav,
   button,
   .no-print,
-  .tr-scroll-rail,
-  .tr-kinetic-strip {
+  .tr-scroll-rail {
     display: none !important;
   }
-  body {
-    background: #ffffff !important;
-  }
+  body { background: #ffffff !important; }
 }
+
 
 
