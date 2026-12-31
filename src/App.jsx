@@ -2,6 +2,9 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Show, SignInButton, UserButton, useAuth } from '@clerk/react';
 import ScoutFeed from './components/ScoutFeed';
+import ScrollProgressBar from './components/ScrollProgressBar';
+import KineticTicker from './components/KineticTicker';
+import StorySection from './components/StorySection';
 import About from './pages/About';
 import Testimonials from './pages/Testimonials';
 import Contact from './pages/Contact';
@@ -169,7 +172,7 @@ const NavigationHeader = () => {
   return (
     <nav className="bg-white border-b border-[#E2E0D8] sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2.5 shrink-0">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 tr-tap">
           <div className="w-8 h-8 rounded-md bg-[#0F5132] text-white font-display font-bold text-lg flex items-center justify-center leading-none">
             TR
           </div>
@@ -183,7 +186,7 @@ const NavigationHeader = () => {
             <Link
               key={link.path}
               to={link.path}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`tr-tap px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap ${
                 isActive(link.path)
                   ? 'bg-[#E8F3EC] text-[#0F5132]'
                   : 'text-[#525860] hover:text-[#14171A] hover:bg-[#F6F5F1]'
@@ -197,7 +200,7 @@ const NavigationHeader = () => {
         <div className="flex items-center gap-2 shrink-0">
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button className="px-3.5 py-1.5 rounded-md bg-[#0F5132] hover:bg-[#0B3D25] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap">
+              <button className="tr-tap px-3.5 py-1.5 rounded-md bg-[#0F5132] hover:bg-[#0B3D25] text-white text-xs font-semibold cursor-pointer whitespace-nowrap">
                 Sign In
               </button>
             </SignInButton>
@@ -398,278 +401,303 @@ function MainPortalApp() {
       )}
 
       {screen === 'landing' && (
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-16">
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-3">
-                Grassroots Sports Scouting • India
-              </p>
-              <h1 className="font-display text-5xl sm:text-6xl font-extrabold text-[#14171A] leading-[0.98] tracking-tight">
-                Real scouting data for players outside the metro spotlight.
-              </h1>
-              <p className="text-base text-[#525860] mt-5 max-w-xl leading-relaxed">
-                TalentRadar gives coaches and academies across tier-2 and tier-3 cities one place to
-                register athletes, review structured ratings, track open trials, and compare prospects
-                side by side.
-              </p>
-
-              <div className="mt-8">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#7A8087] mb-2.5">
-                  Choose a sport
-                </div>
-                <div className="inline-flex flex-wrap gap-2">
-                  {Object.keys(SPORT_META).map((sport) => (
-                    <button
-                      key={sport}
-                      onClick={() => setSelectedSport(sport)}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
-                        selectedSport === sport
-                          ? 'bg-[#14171A] text-white border-[#14171A]'
-                          : 'bg-white text-[#525860] border-[#E2E0D8] hover:border-[#C9C6BC] hover:text-[#14171A]'
-                      }`}
-                    >
-                      {sport}
-                    </button>
-                  ))}
-                </div>
-                <p className="text-xs text-[#7A8087] mt-2.5">{activeMeta.tagline}</p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 mt-8">
-                <button
-                  onClick={() => setScreen('scoutDashboard')}
-                  className="inline-flex items-center gap-2 bg-[#0F5132] hover:bg-[#0B3D25] text-white font-semibold text-sm px-6 py-3 rounded-lg transition-colors cursor-pointer"
+        <>
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-7">
+                <p
+                  className="tr-hero-in text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-3"
+                  style={{ '--hero-delay': '0ms' }}
                 >
-                  Browse {selectedSport} Directory <IconArrowRight size={16} />
-                </button>
-                <button
-                  onClick={() => setScreen('playerForm')}
-                  className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF9F6] text-[#14171A] border border-[#E2E0D8] hover:border-[#C9C6BC] font-semibold text-sm px-6 py-3 rounded-lg transition-colors cursor-pointer"
+                  Grassroots Sports Scouting • India
+                </p>
+                <h1
+                  className="tr-hero-in font-display text-5xl sm:text-6xl font-extrabold text-[#14171A] leading-[0.98] tracking-tight"
+                  style={{ '--hero-delay': '60ms' }}
                 >
-                  <IconPlus size={16} /> Register Athlete
-                </button>
-              </div>
+                  Real scouting data for players outside the metro spotlight.
+                </h1>
+                <p
+                  className="tr-hero-in text-base text-[#3F454D] mt-5 max-w-xl leading-relaxed"
+                  style={{ '--hero-delay': '120ms' }}
+                >
+                  TalentRadar gives coaches and academies across tier-2 and tier-3 cities one place to
+                  register athletes, review structured ratings, track open trials, and compare prospects
+                  side by side.
+                </p>
 
-              <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-[#E2E0D8] max-w-lg">
-                <div>
-                  <div className="font-display text-3xl font-bold text-[#14171A] leading-none tabular-nums">
-                    4
+                <div className="tr-hero-in mt-8" style={{ '--hero-delay': '170ms' }}>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#646B73] mb-2.5">
+                    Choose a sport
                   </div>
-                  <div className="text-xs text-[#7A8087] mt-1">Core sports covered</div>
-                </div>
-                <div>
-                  <div className="font-display text-3xl font-bold text-[#14171A] leading-none tabular-nums">
-                    {talentPool.length}
-                  </div>
-                  <div className="text-xs text-[#7A8087] mt-1">Active athlete profiles</div>
-                </div>
-                <div>
-                  <div className="font-display text-3xl font-bold text-[#14171A] leading-none tabular-nums">
-                    {new Set(talentPool.map((p) => p.location)).size}
-                  </div>
-                  <div className="text-xs text-[#7A8087] mt-1">Regional hubs listed</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="bg-white border border-[#E2E0D8] rounded-xl overflow-hidden shadow-xs">
-                <div className="relative h-64 sm:h-72 bg-[#14171A] overflow-hidden">
-                  <img
-                    src={activeMeta.image}
-                    alt={`${selectedSport} match`}
-                    className="w-full h-full object-cover transition-opacity duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded">
-                      Featured {selectedSport} Profile
-                    </span>
-                    <div className="flex items-end justify-between mt-2">
-                      <div>
-                        <div className="font-display text-3xl font-bold leading-none">
-                          {featuredPlayer.name}
-                        </div>
-                        <div className="text-xs text-white/85 mt-1 flex items-center gap-1.5">
-                          <span>{featuredPlayer.position}</span>
-                          <span>•</span>
-                          <span className="inline-flex items-center gap-1">
-                            <IconMapPin size={12} /> {featuredPlayer.location}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="w-12 h-12 rounded-lg bg-white text-[#0F5132] font-display font-bold text-2xl flex items-center justify-center tabular-nums">
-                        {featuredPlayer.overallScore || 82}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-5">
-                  <div className="flex items-center justify-between text-xs mb-3">
-                    <span className="text-[#525860] font-medium">{featuredPlayer.club}</span>
-                    {featuredPlayer.isVerified && (
-                      <span className="inline-flex items-center gap-1 text-[#0F5132] font-semibold">
-                        <IconCheckBadge size={13} /> Verified
-                      </span>
-                    )}
-                  </div>
-                  <div className="grid grid-cols-3 divide-x divide-[#EEEDE7] border border-[#E2E0D8] rounded-lg bg-[#FAF9F6]">
-                    {[
-                      { label: featuredPlayer.careerStats?.label1 || 'Matches', val: featuredPlayer.careerStats?.val1 ?? 0 },
-                      { label: featuredPlayer.careerStats?.label2 || 'Goals', val: featuredPlayer.careerStats?.val2 ?? 0 },
-                      { label: featuredPlayer.careerStats?.label3 || 'Assists', val: featuredPlayer.careerStats?.val3 ?? 0 },
-                    ].map((s) => (
-                      <div key={s.label} className="py-2.5 text-center">
-                        <div className="font-display text-xl font-bold text-[#14171A] leading-none tabular-nums">
-                          {s.val}
-                        </div>
-                        <div className="text-[11px] text-[#7A8087] mt-0.5">{s.label}</div>
-                      </div>
+                  <div className="inline-flex flex-wrap gap-2">
+                    {Object.keys(SPORT_META).map((sport) => (
+                      <button
+                        key={sport}
+                        onClick={() => setSelectedSport(sport)}
+                        className={`tr-tap px-4 py-2 rounded-lg text-sm font-medium border cursor-pointer ${
+                          selectedSport === sport
+                            ? 'bg-[#14171A] text-white border-[#14171A]'
+                            : 'bg-white text-[#3F454D] border-[#E2E0D8] hover:border-[#C9C6BC] hover:text-[#14171A]'
+                        }`}
+                      >
+                        {sport}
+                      </button>
                     ))}
                   </div>
+                  <p className="text-xs text-[#646B73] mt-2.5">{activeMeta.tagline}</p>
+                </div>
+
+                <div
+                  className="tr-hero-in flex flex-wrap items-center gap-3 mt-8"
+                  style={{ '--hero-delay': '220ms' }}
+                >
+                  <button
+                    onClick={() => setScreen('scoutDashboard')}
+                    className="tr-tap inline-flex items-center gap-2 bg-[#0F5132] hover:bg-[#0B3D25] text-white font-semibold text-sm px-6 py-3 rounded-lg cursor-pointer"
+                  >
+                    Browse {selectedSport} Directory <IconArrowRight size={16} />
+                  </button>
+                  <button
+                    onClick={() => setScreen('playerForm')}
+                    className="tr-tap inline-flex items-center gap-2 bg-white hover:bg-[#FAF9F6] text-[#14171A] border border-[#E2E0D8] hover:border-[#C9C6BC] font-semibold text-sm px-6 py-3 rounded-lg cursor-pointer"
+                  >
+                    <IconPlus size={16} /> Register Athlete
+                  </button>
+                </div>
+
+                <div
+                  className="tr-hero-in grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-[#E2E0D8] max-w-lg"
+                  style={{ '--hero-delay': '260ms' }}
+                >
+                  <div>
+                    <div className="font-display text-3xl font-bold text-[#14171A] leading-none tabular-nums">
+                      4
+                    </div>
+                    <div className="text-xs text-[#646B73] mt-1">Core sports covered</div>
+                  </div>
+                  <div>
+                    <div className="font-display text-3xl font-bold text-[#14171A] leading-none tabular-nums">
+                      {talentPool.length}
+                    </div>
+                    <div className="text-xs text-[#646B73] mt-1">Active athlete profiles</div>
+                  </div>
+                  <div>
+                    <div className="font-display text-3xl font-bold text-[#14171A] leading-none tabular-nums">
+                      {new Set(talentPool.map((p) => p.location)).size}
+                    </div>
+                    <div className="text-xs text-[#646B73] mt-1">Regional hubs listed</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 tr-hero-in" style={{ '--hero-delay': '140ms' }}>
+                <div className="tr-card-lift bg-white border border-[#E2E0D8] rounded-xl overflow-hidden shadow-xs">
+                  <div className="relative h-64 sm:h-72 bg-[#14171A] overflow-hidden">
+                    <img
+                      src={activeMeta.image}
+                      alt={`${selectedSport} match`}
+                      className="w-full h-full object-cover transition-opacity duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-4 text-white">
+                      <span className="inline-block text-[11px] font-semibold uppercase tracking-wider bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded">
+                        Featured {selectedSport} Profile
+                      </span>
+                      <div className="flex items-end justify-between mt-2">
+                        <div>
+                          <div className="font-display text-3xl font-bold leading-none">
+                            {featuredPlayer.name}
+                          </div>
+                          <div className="text-xs text-white/85 mt-1 flex items-center gap-1.5">
+                            <span>{featuredPlayer.position}</span>
+                            <span>•</span>
+                            <span className="inline-flex items-center gap-1">
+                              <IconMapPin size={12} /> {featuredPlayer.location}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="w-12 h-12 rounded-lg bg-white text-[#0F5132] font-display font-bold text-2xl flex items-center justify-center tabular-nums">
+                          {featuredPlayer.overallScore || 82}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-5">
+                    <div className="flex items-center justify-between text-xs mb-3">
+                      <span className="text-[#3F454D] font-medium">{featuredPlayer.club}</span>
+                      {featuredPlayer.isVerified && (
+                        <span className="inline-flex items-center gap-1 text-[#0F5132] font-semibold">
+                          <IconCheckBadge size={13} /> Verified
+                        </span>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-3 divide-x divide-[#EEEDE7] border border-[#E2E0D8] rounded-lg bg-[#FAF9F6]">
+                      {[
+                        { label: featuredPlayer.careerStats?.label1 || 'Matches', val: featuredPlayer.careerStats?.val1 ?? 0 },
+                        { label: featuredPlayer.careerStats?.label2 || 'Goals', val: featuredPlayer.careerStats?.val2 ?? 0 },
+                        { label: featuredPlayer.careerStats?.label3 || 'Assists', val: featuredPlayer.careerStats?.val3 ?? 0 },
+                      ].map((s) => (
+                        <div key={s.label} className="py-2.5 text-center">
+                          <div className="font-display text-xl font-bold text-[#14171A] leading-none tabular-nums">
+                            {s.val}
+                          </div>
+                          <div className="text-[11px] text-[#646B73] mt-0.5">{s.label}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <section className="pt-10 border-t border-[#E2E0D8]">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-1">
-                  Watchlist Leaderboard
-                </p>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#14171A] leading-none">
-                  Highest-rated prospects
-                </h2>
-              </div>
-              <button
-                onClick={() => setScreen('scoutDashboard')}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132] hover:underline cursor-pointer"
-              >
-                Open full directory <IconArrowRight size={15} />
-              </button>
-            </div>
+          <KineticTicker />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {topProspects.map((player) => (
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+            <StorySection as="section" delay={0}>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-1">
+                    Watchlist Leaderboard
+                  </p>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#14171A] leading-none">
+                    Highest-rated prospects
+                  </h2>
+                </div>
                 <button
-                  key={player.id}
-                  onClick={() => {
-                    setSelectedSport(player.sport);
-                    setScreen('scoutDashboard');
-                  }}
-                  className="text-left bg-white border border-[#E2E0D8] rounded-xl p-5 hover:border-[#0F5132] transition-all hover:-translate-y-0.5 cursor-pointer"
+                  onClick={() => setScreen('scoutDashboard')}
+                  className="tr-tap inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132] hover:underline cursor-pointer"
                 >
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EEEDE7] text-[#525860]">
-                      {player.sport}
-                    </span>
-                    <span className="font-display text-2xl font-bold text-[#0F5132] leading-none tabular-nums">
-                      {player.overallScore}
-                    </span>
-                  </div>
-                  <div className="font-display text-2xl font-bold text-[#14171A] leading-tight">
-                    {player.name}
-                  </div>
-                  <div className="text-xs text-[#525860] mt-0.5">{player.position}</div>
-                  <div className="text-xs text-[#7A8087] mt-3 pt-3 border-t border-[#EEEDE7] flex items-center justify-between gap-2">
-                    <span className="truncate">{player.location}</span>
-                    {player.isVerified && <IconCheckBadge size={13} className="text-[#0F5132] shrink-0" />}
-                  </div>
+                  Open full directory <IconArrowRight size={15} />
                 </button>
-              ))}
-            </div>
-          </section>
+              </div>
 
-          <section className="pt-10 border-t border-[#E2E0D8]">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-              <div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {topProspects.map((player) => (
+                  <button
+                    key={player.id}
+                    onClick={() => {
+                      setSelectedSport(player.sport);
+                      setScreen('scoutDashboard');
+                    }}
+                    className="tr-card-lift text-left bg-white border border-[#E2E0D8] rounded-xl p-5 hover:border-[#0F5132] cursor-pointer"
+                  >
+                    <div className="flex items-start justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EEEDE7] text-[#3F454D]">
+                        {player.sport}
+                      </span>
+                      <span className="font-display text-2xl font-bold text-[#0F5132] leading-none tabular-nums">
+                        {player.overallScore}
+                      </span>
+                    </div>
+                    <div className="font-display text-2xl font-bold text-[#14171A] leading-tight">
+                      {player.name}
+                    </div>
+                    <div className="text-xs text-[#3F454D] mt-0.5">{player.position}</div>
+                    <div className="text-xs text-[#646B73] mt-3 pt-3 border-t border-[#EEEDE7] flex items-center justify-between gap-2">
+                      <span className="truncate">{player.location}</span>
+                      {player.isVerified && <IconCheckBadge size={13} className="text-[#0F5132] shrink-0" />}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </StorySection>
+
+            <StorySection as="section" delay={60} className="pt-10 border-t border-[#E2E0D8]">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-1">
+                    Coach & Player Tools
+                  </p>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#14171A] leading-none">
+                    Built-in scouting utilities
+                  </h2>
+                </div>
+                <Link
+                  to="/tools"
+                  className="tr-tap inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132] hover:underline"
+                >
+                  Open toolkit <IconArrowRight size={15} />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {TOOLKIT_CARDS.map(({ title, desc, icon: Icon }) => (
+                  <Link
+                    key={title}
+                    to="/tools"
+                    className="tr-card-lift bg-white border border-[#E2E0D8] rounded-xl p-5 hover:border-[#C9C6BC] flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="w-9 h-9 rounded-lg bg-[#E8F3EC] text-[#0F5132] flex items-center justify-center mb-4">
+                        <Icon size={18} />
+                      </div>
+                      <h3 className="font-semibold text-sm text-[#14171A]">{title}</h3>
+                      <p className="text-xs text-[#3F454D] mt-1.5 leading-relaxed">{desc}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </StorySection>
+
+            <StorySection
+              as="section"
+              delay={100}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 border-t border-[#E2E0D8]"
+            >
+              <div className="lg:col-span-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-1">
-                  Coach & Player Tools
+                  Trials Calendar
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#14171A] leading-none">
-                  Built-in scouting utilities
+                  Upcoming open trials
                 </h2>
-              </div>
-              <Link
-                to="/tools"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132] hover:underline"
-              >
-                Open toolkit <IconArrowRight size={15} />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {TOOLKIT_CARDS.map(({ title, desc, icon: Icon }) => (
+                <p className="text-sm text-[#3F454D] mt-3 leading-relaxed">
+                  Track sample selection camps across regional hubs, bookmark dates to your account, or
+                  download an `.ics` reminder for your calendar.
+                </p>
                 <Link
-                  key={title}
-                  to="/tools"
-                  className="bg-white border border-[#E2E0D8] rounded-xl p-5 hover:border-[#C9C6BC] transition-all hover:-translate-y-0.5 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-9 h-9 rounded-lg bg-[#E8F3EC] text-[#0F5132] flex items-center justify-center mb-4">
-                      <Icon size={18} />
-                    </div>
-                    <h3 className="font-semibold text-sm text-[#14171A]">{title}</h3>
-                    <p className="text-xs text-[#525860] mt-1.5 leading-relaxed">{desc}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 border-t border-[#E2E0D8]">
-            <div className="lg:col-span-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5132] mb-1">
-                Trials Calendar
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#14171A] leading-none">
-                Upcoming open trials
-              </h2>
-              <p className="text-sm text-[#525860] mt-3 leading-relaxed">
-                Track sample selection camps across regional hubs, bookmark dates to your account, or
-                download an `.ics` reminder for your calendar.
-              </p>
-              <Link
-                to="/trials"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132] hover:underline mt-4"
-              >
-                View all trials <IconArrowRight size={15} />
-              </Link>
-            </div>
-
-            <div className="lg:col-span-8 bg-white border border-[#E2E0D8] rounded-xl divide-y divide-[#EEEDE7] overflow-hidden">
-              {UPCOMING_TRIALS_PREVIEW.map((t) => (
-                <Link
-                  key={t.title}
                   to="/trials"
-                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF9F6] transition-colors"
+                  className="tr-tap inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132] hover:underline mt-4"
                 >
-                  <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0F5132]">
-                      {t.sport} • {t.date}
-                    </span>
-                    <div className="font-display text-2xl font-bold text-[#14171A] leading-tight mt-0.5">
-                      {t.title}
-                    </div>
-                    <div className="text-xs text-[#7A8087] mt-0.5">{t.city}</div>
-                  </div>
-                  <span className="text-xs font-medium text-[#525860] bg-[#FAF9F6] border border-[#E2E0D8] px-3 py-1 rounded-full shrink-0 self-start sm:self-center">
-                    {t.fee}
-                  </span>
+                  View all trials <IconArrowRight size={15} />
                 </Link>
-              ))}
-            </div>
-          </section>
-        </main>
+              </div>
+
+              <div className="lg:col-span-8 bg-white border border-[#E2E0D8] rounded-xl divide-y divide-[#EEEDE7] overflow-hidden">
+                {UPCOMING_TRIALS_PREVIEW.map((t) => (
+                  <Link
+                    key={t.title}
+                    to="/trials"
+                    className="tr-tap p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF9F6]"
+                  >
+                    <div>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0F5132]">
+                        {t.sport} • {t.date}
+                      </span>
+                      <div className="font-display text-2xl font-bold text-[#14171A] leading-tight mt-0.5">
+                        {t.title}
+                      </div>
+                      <div className="text-xs text-[#646B73] mt-0.5">{t.city}</div>
+                    </div>
+                    <span className="text-xs font-medium text-[#3F454D] bg-[#FAF9F6] border border-[#E2E0D8] px-3 py-1 rounded-full shrink-0 self-start sm:self-center">
+                      {t.fee}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </StorySection>
+          </main>
+        </>
       )}
 
       {screen === 'playerForm' && (
         <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
           <button
             onClick={() => setScreen('landing')}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525860] hover:text-[#14171A] mb-6 cursor-pointer"
+            className="tr-tap inline-flex items-center gap-1.5 text-xs font-medium text-[#525860] hover:text-[#14171A] mb-6 cursor-pointer"
           >
             <IconArrowLeft size={14} /> Back to home
           </button>
@@ -703,7 +731,7 @@ function MainPortalApp() {
                   Sign in with Clerk before submitting so this profile is linked to your account.
                 </p>
                 <SignInButton mode="modal">
-                  <button className="px-3.5 py-1.5 rounded-md bg-[#14171A] text-white text-xs font-semibold cursor-pointer shrink-0">
+                  <button className="tr-tap px-3.5 py-1.5 rounded-md bg-[#14171A] text-white text-xs font-semibold cursor-pointer shrink-0">
                     Sign In
                   </button>
                 </SignInButton>
@@ -935,7 +963,7 @@ function MainPortalApp() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-[#0F5132] hover:bg-[#0B3D25] disabled:opacity-60 text-white font-semibold py-3 rounded-lg text-sm transition-colors cursor-pointer"
+                className="tr-tap w-full bg-[#0F5132] hover:bg-[#0B3D25] disabled:opacity-60 text-white font-semibold py-3 rounded-lg text-sm cursor-pointer"
               >
                 {submitting ? 'Saving to Neon...' : 'Save Athlete Profile'}
               </button>
@@ -960,6 +988,7 @@ export default function App() {
   return (
     <Router>
       <div className="min-h-screen bg-[#F6F5F1] text-[#14171A] flex flex-col">
+        <ScrollProgressBar />
         <NavigationHeader />
         <div className="flex-1">
           <Routes>
@@ -977,5 +1006,6 @@ export default function App() {
     </Router>
   );
 }
+
 
 
