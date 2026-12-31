@@ -7,13 +7,15 @@
   --border-hairline: #E2E0D8;
   --border-strong: #C9C6BC;
   --ink-primary: #14171A;
-  --ink-secondary: #525860;
-  --ink-muted: #7A8087;
+  --ink-secondary: #3F454D;
+  --ink-muted: #646B73;
   --accent-turf: #0F5132;
   --accent-turf-hover: #0B3D25;
   --accent-turf-soft: #E8F3EC;
   --accent-amber: #B45309;
+  --accent-amber-bright: #F59E0B;
   --accent-amber-soft: #FEF3E2;
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -21,16 +23,17 @@
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
+    overflow-x: clip;
   }
 }
 
@@ -43,59 +46,35 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Smooth Motion System */
-@keyframes enterUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* 1. Scroll-Driven Progress Rail */
+.tr-scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+
+.tr-scroll-rail-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0% 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--accent-turf) 0%, var(--accent-amber-bright) 100%);
+}
+
+@supports (animation-timeline: scroll()) {
+  .tr-scroll-rail-fill {
+    transform: scaleX(0);
+    animation: tr-scale-x linear both;
+    animation-timeline: scroll(root);
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.975);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes toastIn {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 16px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1);
-  }
-}
-
-@keyframes barGrow {
+@keyframes tr-scale-x {
   from {
     transform: scaleX(0);
   }
@@ -104,65 +83,158 @@
   }
 }
 
-.animate-enter {
-  animation: enterUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* 2. Kinetic Type Ticker */
+.tr-kinetic-strip {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 3px solid var(--accent-amber-bright);
+  background: var(--accent-turf-hover);
+  color: #FFFFFF;
 }
 
-.animate-enter-delay-1 {
-  animation: enterUp 0.5s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+.tr-kinetic-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 0.7rem 0;
+  animation: tr-marquee 26s linear infinite;
+  will-change: transform;
 }
 
-.animate-enter-delay-2 {
-  animation: enterUp 0.55s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+.tr-kinetic-strip:hover .tr-kinetic-track,
+.tr-kinetic-strip:focus-within .tr-kinetic-track {
+  animation-play-state: paused;
 }
 
-.animate-card {
-  animation: enterUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes tr-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.2s ease-out both;
+/* 3. Scroll-Driven Story Reveals */
+.tr-story-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 520ms var(--ease-snappy),
+    transform 520ms var(--ease-snappy);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-.animate-modal-in {
-  animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+.tr-story-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
-.animate-slide-in-right {
-  animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+@supports (animation-timeline: view()) {
+  .tr-story-reveal.tr-story-css {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: tr-story-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 28%;
+  }
 }
 
-.animate-toast-in {
-  animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes tr-story-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
-.animate-bar-grow {
-  transform-origin: left;
-  animation: barGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* 4. INP-Aware Tactile Micro-Interactions */
+.tr-tap {
+  transition:
+    transform 120ms var(--ease-snappy),
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
 }
 
+.tr-tap:active {
+  transform: translate3d(0, 1px, 0) scale(0.985);
+}
+
+.tr-card-lift {
+  transition:
+    transform 180ms var(--ease-snappy),
+    border-color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.tr-card-lift:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 10px 24px -16px rgba(11, 61, 37, 0.35);
+}
+
+.tr-card-lift:active {
+  transform: translate3d(0, 0, 0) scale(0.99);
+}
+
+.tr-hero-in {
+  animation: tr-hero-rise 480ms var(--ease-snappy) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+@keyframes tr-hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 5. Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .animate-enter,
-  .animate-enter-delay-1,
-  .animate-enter-delay-2,
-  .animate-card,
-  .animate-fade-in,
-  .animate-modal-in,
-  .animate-slide-in-right,
-  .animate-toast-in,
-  .animate-bar-grow {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tr-kinetic-track,
+  .tr-hero-in,
+  .tr-story-reveal.tr-story-css,
+  .tr-scroll-rail-fill {
     animation: none !important;
+  }
+
+  .tr-story-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tr-tap,
+  .tr-card-lift {
+    transition: none !important;
   }
 }
 
 @media print {
   nav,
   button,
-  .no-print {
+  .no-print,
+  .tr-scroll-rail,
+  .tr-kinetic-strip {
     display: none !important;
   }
   body {
     background: #ffffff !important;
   }
 }
+
 
