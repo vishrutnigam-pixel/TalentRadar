@@ -4,6 +4,7 @@ import { Show, SignInButton, UserButton, useAuth } from '@clerk/react';
 import ScoutFeed from './components/ScoutFeed';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import StorySection from './components/StorySection';
+import SportPlayerForm from './components/SportPlayerForm';
 import About from './pages/About';
 import Testimonials from './pages/Testimonials';
 import Contact from './pages/Contact';
@@ -23,29 +24,21 @@ const SPORT_META = {
   Football: {
     image:
       'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&q=80&w=1000',
-    stats: ['Pace', 'Shooting', 'Passing', 'Dribbling', 'Defense'],
-    career: ['Matches', 'Goals', 'Assists'],
     tagline: 'District strikers, midfielders, and academy keepers.',
   },
   Cricket: {
     image:
       'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=1000',
-    stats: ['Batting', 'Bowling', 'Fielding', 'Fitness', 'Stamina'],
-    career: ['Matches', 'Runs', 'Wickets'],
     tagline: 'Club all-rounders, seamers, and top-order batters.',
   },
   Hockey: {
     image:
       'https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?auto=format&fit=crop&q=80&w=1000',
-    stats: ['Pace', 'Stickwork', 'Passing', 'Interception', 'Physical'],
-    career: ['Matches', 'Goals', 'Assists'],
     tagline: 'Turf midfielders and forwards from state academies.',
   },
   Badminton: {
     image:
       'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&q=80&w=1000',
-    stats: ['Smash', 'Agility', 'Endurance', 'NetPlay', 'Reflexes'],
-    career: ['Tournaments', 'Wins', 'Losses'],
     tagline: 'Junior singles and doubles players on state circuits.',
   },
 };
@@ -264,118 +257,21 @@ function MainPortalApp() {
     fetchPlayers();
   }, []);
 
-  const [formData, setFormData] = useState({
-    name: '',
-    age: '',
-    position: '',
-    preferredFoot: '',
-    height: '',
-    weight: '',
-    location: '',
-    videoUrl: '',
-    club: '',
-    email: '',
-    phone: '',
-    stat1: 75,
-    stat2: 72,
-    stat3: 70,
-    stat4: 74,
-    stat5: 68,
-    cStat1: '',
-    cStat2: '',
-    cStat3: '',
-  });
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const resetForm = () => {
-    setFormData({
-      name: '',
-      age: '',
-      position: '',
-      preferredFoot: '',
-      height: '',
-      weight: '',
-      location: '',
-      videoUrl: '',
-      club: '',
-      email: '',
-      phone: '',
-      stat1: 75,
-      stat2: 72,
-      stat3: 70,
-      stat4: 74,
-      stat5: 68,
-      cStat1: '',
-      cStat2: '',
-      cStat3: '',
-    });
-  };
-
-  const handlePlayerSubmit = async (e) => {
-    e.preventDefault();
+  const handleSavePlayerProfile = async (profilePayload) => {
     if (!isSignedIn) {
       showToast('Sign in first to save a player.');
       return;
     }
-
-    const meta = SPORT_META[selectedSport];
-    const statsObject = {
-      [meta.stats[0]]: parseInt(formData.stat1, 10),
-      [meta.stats[1]]: parseInt(formData.stat2, 10),
-      [meta.stats[2]]: parseInt(formData.stat3, 10),
-      [meta.stats[3]]: parseInt(formData.stat4, 10),
-      [meta.stats[4]]: parseInt(formData.stat5, 10),
-    };
-
-    const careerLabels = {
-      label1: meta.career[0],
-      val1: parseInt(formData.cStat1, 10) || 0,
-      label2: meta.career[1],
-      val2: parseInt(formData.cStat2, 10) || 0,
-      label3: meta.career[2],
-      val3: parseInt(formData.cStat3, 10) || 0,
-    };
-
-    const ovr = Math.round(
-      Object.values(statsObject).reduce((sum, v) => sum + v, 0) / Object.keys(statsObject).length
-    );
-
-    const newProfile = {
-      sport: selectedSport,
-      name: formData.name.trim(),
-      age: parseInt(formData.age, 10) || 18,
-      position: formData.position.trim() || 'Prospect',
-      preferredFoot: formData.preferredFoot.trim() || 'Right',
-      height: parseInt(formData.height, 10) || 175,
-      weight: parseInt(formData.weight, 10) || 70,
-      location: formData.location.trim(),
-      videoUrl: formData.videoUrl.trim(),
-      overallScore: ovr,
-      club: formData.club.trim() || 'Free Agent',
-      marketValue: 'Open Tier',
-      stats: statsObject,
-      scoutNotes: `Self-registered ${selectedSport} athlete profile pending academy review.`,
-      careerStats: careerLabels,
-      contact: {
-        email: formData.email.trim(),
-        phone: formData.phone.trim(),
-      },
-    };
 
     setSubmitting(true);
     try {
       const token = await getToken();
       const savedRecord = await apiRequest('/api/players', {
         method: 'POST',
-        body: newProfile,
+        body: profilePayload,
         token,
       });
       setTalentPool((prev) => [savedRecord, ...prev]);
-      resetForm();
       showToast(`${savedRecord.name} added to the board.`);
       setScreen('scoutDashboard');
     } catch (err) {
@@ -697,273 +593,13 @@ function MainPortalApp() {
             <IconArrowLeft size={14} /> Back to sheet
           </button>
 
-          <div className="bg-white border-2 border-[#14171A] p-6 sm:p-8 shadow-[6px_6px_0px_#0B3D25]">
-            <div className="border-b-2 border-[#14171A] pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div>
-                <h1 className="font-display text-4xl font-extrabold uppercase text-[#14171A] leading-none">
-                  Add {selectedSport} Player
-                </h1>
-                <p className="text-xs font-medium text-[#1F2428] mt-1.5">
-                  Profiles go straight onto the roster after you sign in.
-                </p>
-              </div>
-              <select
-                value={selectedSport}
-                onChange={(e) => setSelectedSport(e.target.value)}
-                className="bg-[#F6F5F1] border border-[#14171A] px-3 py-2 text-xs font-bold uppercase text-[#14171A] outline-none cursor-pointer"
-              >
-                {Object.keys(SPORT_META).map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {!isSignedIn && (
-              <div className="mb-6 p-4 bg-[#FEF3E2] border-l-4 border-[#B45309] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p className="text-xs font-semibold text-[#92400E]">
-                  Sign in before submitting so this profile is tied to your account.
-                </p>
-                <SignInButton mode="modal">
-                  <button className="tr-tap px-3.5 py-1.5 bg-[#14171A] text-white text-xs font-bold uppercase cursor-pointer shrink-0">
-                    Sign In
-                  </button>
-                </SignInButton>
-              </div>
-            )}
-
-            <form onSubmit={handlePlayerSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    Full Name
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
-                    placeholder="e.g. Rohan Verma"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">Age</label>
-                  <input
-                    required
-                    type="number"
-                    min="12"
-                    max="40"
-                    name="age"
-                    value={formData.age}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
-                    placeholder="18"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    Position / Role
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    name="position"
-                    value={formData.position}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
-                    placeholder="e.g. Forward / Striker"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    Preferred Foot / Hand
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    name="preferredFoot"
-                    value={formData.preferredFoot}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
-                    placeholder="Right Foot"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    Height (cm)
-                  </label>
-                  <input
-                    required
-                    type="number"
-                    name="height"
-                    value={formData.height}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
-                    placeholder="178"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    Weight (kg)
-                  </label>
-                  <input
-                    required
-                    type="number"
-                    name="weight"
-                    value={formData.weight}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
-                    placeholder="70"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    City / State
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    name="location"
-                    value={formData.location}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
-                    placeholder="Kanpur, IN"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    Current Club / Academy
-                  </label>
-                  <input
-                    type="text"
-                    name="club"
-                    value={formData.club}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
-                    placeholder="Free Agent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    Highlight Video (YouTube URL)
-                  </label>
-                  <input
-                    type="url"
-                    name="videoUrl"
-                    value={formData.videoUrl}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
-                    placeholder="https://youtube.com/watch?v=..."
-                  />
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-[#E2E0D8]">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B3D25] mb-3">
-                  Season Numbers
-                </h3>
-                <div className="grid grid-cols-3 gap-4">
-                  {activeMeta.career.map((label, idx) => (
-                    <div key={label}>
-                      <label className="block text-xs font-semibold text-[#1F2428] mb-1.5">
-                        {label}
-                      </label>
-                      <input
-                        type="number"
-                        min="0"
-                        name={`cStat${idx + 1}`}
-                        value={formData[`cStat${idx + 1}`]}
-                        onChange={handleInputChange}
-                        className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3 py-2 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
-                        placeholder="0"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-[#E2E0D8]">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B3D25] mb-3">
-                  Self-Assessed Ratings (20 – 99)
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
-                  {activeMeta.stats.map((label, idx) => {
-                    const key = `stat${idx + 1}`;
-                    return (
-                      <div key={label}>
-                        <div className="flex justify-between text-xs mb-1">
-                          <span className="font-semibold text-[#14171A]">{label}</span>
-                          <span className="font-bold text-[#0B3D25] tabular-nums">
-                            {formData[key]}
-                          </span>
-                        </div>
-                        <input
-                          type="range"
-                          min="20"
-                          max="99"
-                          name={key}
-                          value={formData[key]}
-                          onChange={handleInputChange}
-                          className="w-full accent-[#0B3D25] cursor-pointer"
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-[#E2E0D8] grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    Contact Email
-                  </label>
-                  <input
-                    required
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25]"
-                    placeholder="athlete@example.com"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-[#1F2428] mb-1.5">
-                    Phone Number
-                  </label>
-                  <input
-                    required
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    className="w-full bg-[#FAF9F6] border border-[#C9C6BC] px-3.5 py-2.5 text-sm text-[#14171A] outline-none focus:border-[#0B3D25] tabular-nums"
-                    placeholder="+91 98765 43210"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="tr-tap w-full bg-[#0B3D25] hover:bg-[#14171A] disabled:opacity-60 text-white font-bold uppercase tracking-wide py-3 text-xs cursor-pointer"
-              >
-                {submitting ? 'Saving...' : 'Save Player to Board'}
-              </button>
-            </form>
-          </div>
+          <SportPlayerForm
+            selectedSport={selectedSport}
+            setSelectedSport={setSelectedSport}
+            isSignedIn={isSignedIn}
+            submitting={submitting}
+            onSubmitProfile={handleSavePlayerProfile}
+          />
         </main>
       )}
 
@@ -1001,6 +637,7 @@ export default function App() {
     </Router>
   );
 }
+
 
 
 
